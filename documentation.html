@@ -7,7 +7,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Advanced and specific use &mdash; COMET LiCSAR  documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
@@ -200,7 +200,7 @@ After commit, github would auto-recreate web page of <a class="reference externa
 <p>This is an outdated way to prepare small frames that are set to high(er) resolution.
 It is not really recommended approach - please use the way described below for hi res frame subsets (subframes).
 Yet, the functionality remains if needed, thus very briefly on example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">framecare</span> <span class="k">as</span> <span class="nn">fc</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">framecare</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fc</span>
 <span class="n">lat1</span><span class="p">,</span><span class="n">lon1</span> <span class="o">=</span> <span class="mf">51.1</span><span class="p">,</span> <span class="mf">15.7</span>
 <span class="n">lat2</span><span class="p">,</span><span class="n">lon2</span> <span class="o">=</span> <span class="mf">51.8</span><span class="p">,</span> <span class="mf">16.5</span>
 
@@ -233,7 +233,7 @@ the RSLCs will then automatically get updated/clipped once the frame is processe
 <p>Due to earthquake near to SAREZ dam (!!!! a nightmare for middle East for the last 100 years), John Elliott requested hires frames.
 He defined the region as (lons/lats): 72.510/72.845/38.130/38.365.
 Thus, let’s get frames and initialise their subsets using:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">framecare</span> <span class="k">as</span> <span class="nn">fc</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">framecare</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fc</span>
 <span class="n">frames</span><span class="o">=</span><span class="n">fc</span><span class="o">.</span><span class="n">lq</span><span class="o">.</span><span class="n">get_frames_in_lonlat</span><span class="p">(</span><span class="mf">72.7</span><span class="p">,</span><span class="mf">38.2</span><span class="p">)</span>
 <span class="c1"># returns: ((&#39;005D_05199_131313&#39;,), (&#39;100A_05236_141313&#39;,))</span>
 <span class="n">help</span><span class="p">(</span><span class="n">fc</span><span class="o">.</span><span class="n">subset_initialise_corners</span><span class="p">)</span>
@@ -315,7 +315,7 @@ inline <a href="#id1"><span class="problematic" id="id2">``</span></a>code is <a
 <p>will be rendered as:</p>
 <p><em>emphasised text</em></p>
 <p>code example:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">function_a</span><span class="p">(</span><span class="n">arg_a</span><span class="p">,</span> <span class="n">arg_b</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">function_a</span><span class="p">(</span><span class="n">arg_a</span><span class="p">,</span> <span class="n">arg_b</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    This is function a, which adds two values</span>
 
@@ -349,7 +349,7 @@ inline <a href="#id1"><span class="problematic" id="id2">``</span></a>code is <a
 </dd>
 </dl>
 <p>Example usage:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">python_library</span> <span class="kn">import</span> <span class="n">function_a</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">python_library</span><span class="w"> </span><span class="kn">import</span> <span class="n">function_a</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">function_a</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
 <span class="go">5</span>
 </pre></div>

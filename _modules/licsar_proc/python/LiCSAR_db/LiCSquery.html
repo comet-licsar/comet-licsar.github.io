@@ -6,7 +6,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>licsar_proc.python.LiCSAR_db.LiCSquery &mdash; COMET LiCSAR  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
 
   
@@ -101,22 +101,22 @@
 <span class="sd">&quot;&quot;&quot;</span>
 
 
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">import</span> <span class="nn">sys</span>
-<span class="kn">import</span> <span class="nn">itertools</span>
-<span class="kn">import</span> <span class="nn">pymysql</span>
-<span class="kn">from</span> <span class="nn">configparser</span> <span class="kn">import</span> <span class="n">ConfigParser</span>
-<span class="kn">import</span> <span class="nn">datetime</span> <span class="k">as</span> <span class="nn">dt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pymysql</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">configparser</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigParser</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
 <span class="c1">#import pdb</span>
-<span class="kn">from</span> <span class="nn">numbers</span> <span class="kn">import</span> <span class="n">Number</span>
-<span class="kn">from</span> <span class="nn">shapely.geometry</span> <span class="kn">import</span> <span class="n">Polygon</span>
-<span class="kn">from</span> <span class="nn">shapely</span> <span class="kn">import</span> <span class="n">wkt</span><span class="p">,</span> <span class="n">wkb</span>
-<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
-<span class="kn">import</span> <span class="nn">unicodedata</span>
-<span class="kn">import</span> <span class="nn">LiCSAR_misc</span> <span class="k">as</span> <span class="nn">misc</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Number</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Polygon</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">wkt</span><span class="p">,</span> <span class="n">wkb</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">LiCSAR_misc</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">misc</span>
 
 <span class="c1"># Local imports</span>
-<span class="kn">import</span> <span class="nn">global_config</span> <span class="k">as</span> <span class="nn">gc</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">global_config</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gc</span>
 
 <span class="k">try</span><span class="p">:</span>
     <span class="c1">#get tunnel or not</span>
@@ -125,11 +125,11 @@
     <span class="c1">#parser.get(&#39;sqlinfo&#39;,&#39;use_tunnel&#39;)</span>
     <span class="n">use_tunnel</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">parser</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;sqlinfo&#39;</span><span class="p">,</span><span class="s1">&#39;use_tunnel&#39;</span><span class="p">)))</span>
     <span class="k">if</span> <span class="n">use_tunnel</span><span class="p">:</span>
-        <span class="kn">from</span> <span class="nn">dbfunctions</span> <span class="kn">import</span> <span class="n">Conn_tunnel_db</span> <span class="k">as</span> <span class="n">Conn_db</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">dbfunctions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Conn_tunnel_db</span> <span class="k">as</span> <span class="n">Conn_db</span>
         <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;warning - ssh tunnel will be used - close it when finished&#39;</span><span class="p">)</span>
         <span class="n">conn</span><span class="p">,</span> <span class="n">tunnel</span> <span class="o">=</span> <span class="n">Conn_db</span><span class="p">()</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="kn">from</span> <span class="nn">dbfunctions</span> <span class="kn">import</span> <span class="n">Conn_db</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">dbfunctions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Conn_db</span>
         <span class="n">conn</span> <span class="o">=</span> <span class="n">Conn_db</span><span class="p">()</span>
 <span class="k">except</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;error parsing config, LiCSQuery is now useless&#39;</span><span class="p">)</span>
@@ -139,7 +139,7 @@
 
 <div class="viewcode-block" id="delete_burst_from_db">
 <a class="viewcode-back" href="../../../../licsar_proc/apidoc.html#licsar_proc.python.LiCSAR_db.LiCSquery.delete_burst_from_db">[docs]</a>
-<span class="k">def</span> <span class="nf">delete_burst_from_db</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">,</span> <span class="n">onlyprint</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">delete_burst_from_db</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">,</span> <span class="n">onlyprint</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Deletes the burst from database if it does not appear in a frame definition.</span>
 <span class="sd">    Also cleans burst occurences in other tables, and removes all files related to the burst ID.</span>
 <span class="sd">    For admins only!</span>
@@ -204,7 +204,7 @@
 
 <div class="viewcode-block" id="delete_file_from_db">
 <a class="viewcode-back" href="../../../../licsar_proc/apidoc.html#licsar_proc.python.LiCSAR_db.LiCSquery.delete_file_from_db">[docs]</a>
-<span class="k">def</span> <span class="nf">delete_file_from_db</span><span class="p">(</span><span class="n">ff</span><span class="p">,</span> <span class="n">col</span> <span class="o">=</span> <span class="s1">&#39;abs_path&#39;</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">delete_file_from_db</span><span class="p">(</span><span class="n">ff</span><span class="p">,</span> <span class="n">col</span> <span class="o">=</span> <span class="s1">&#39;abs_path&#39;</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Deletes all occurences of given file from the DB</span>
 <span class="sd">    (including links to jobs and bursts).</span>
 <span class="sd">    </span>
@@ -229,7 +229,7 @@
 
 
 
-<span class="k">def</span> <span class="nf">delete_frame_only</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">delete_frame_only</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
     <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;delete from polygs where polygs.polyid_name=&#39;</span><span class="si">{}</span><span class="s2">&#39;;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">sql</span><span class="p">)</span>
     <span class="c1">#res = do_query(sql, True)</span>
@@ -238,7 +238,7 @@
 
 <div class="viewcode-block" id="clone_frame">
 <a class="viewcode-back" href="../../../../licsar_proc/apidoc.html#licsar_proc.python.LiCSAR_db.LiCSquery.clone_frame">[docs]</a>
-<span class="k">def</span> <span class="nf">clone_frame</span><span class="p">(</span><span class="n">frameold</span><span class="p">,</span> <span class="n">framenew</span><span class="p">,</span> <span class="n">step</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">oldpolyid</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">newpolyid</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">clone_frame</span><span class="p">(</span><span class="n">frameold</span><span class="p">,</span> <span class="n">framenew</span><span class="p">,</span> <span class="n">step</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">oldpolyid</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">newpolyid</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    copies frame definition to a new name (&#39;cloning&#39; of frame). not tested without admin rights...</span>
 <span class="sd">    works in two steps:</span>
@@ -323,7 +323,7 @@
 <span class="sd">res = do_query(sql, True)</span>
 <span class="sd">&#39;&#39;&#39;</span>
 
-<span class="k">def</span> <span class="nf">delete_frame_files</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">delete_frame_files</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
     <span class="c1">#e.g. in case of messed up bursts, this should help:</span>
     <span class="n">sql</span><span class="o">=</span><span class="s2">&quot;SET FOREIGN_KEY_CHECKS=0; delete fb,f from files f inner join files2bursts fb on fb.fid=f.fid inner join polygs2bursts pb on fb.bid=pb.bid inner join polygs p on pb.polyid=p.polyid where p.polyid_name=&#39;</span><span class="si">{}</span><span class="s2">&#39;;SET FOREIGN_KEY_CHECKS=1;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
     <span class="c1">#sql = &quot;delete from polygs where polygs.polyid_name=&#39;{}&#39;;&quot;.format(frame)</span>
@@ -333,7 +333,7 @@
 
 
 
-<span class="k">def</span> <span class="nf">rename_frame</span><span class="p">(</span><span class="n">frameold</span><span class="p">,</span> <span class="n">framenew</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">rename_frame</span><span class="p">(</span><span class="n">frameold</span><span class="p">,</span> <span class="n">framenew</span><span class="p">):</span>
     <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;update polygs set polyid_name=&#39;</span><span class="si">{0}</span><span class="s2">&#39; where polyid_name=&#39;</span><span class="si">{1}</span><span class="s2">&#39;;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">framenew</span><span class="p">,</span> <span class="n">frameold</span><span class="p">)</span>
     <span class="c1">#print(sql)</span>
     <span class="n">res</span> <span class="o">=</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
@@ -341,7 +341,7 @@
     <span class="k">return</span> <span class="n">res</span>
 
 
-<span class="k">def</span> <span class="nf">rename_burst</span><span class="p">(</span><span class="n">bold</span><span class="p">,</span> <span class="n">bnew</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">rename_burst</span><span class="p">(</span><span class="n">bold</span><span class="p">,</span> <span class="n">bnew</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;WARNING, the operation of burst rename may cause inconsistencies (not tested deeply)&#39;</span><span class="p">)</span>
     <span class="n">bid_old</span> <span class="o">=</span> <span class="n">get_bid_frombidtanx</span><span class="p">(</span><span class="n">bold</span><span class="p">)</span>
     <span class="n">bid_new</span> <span class="o">=</span> <span class="n">get_bid_frombidtanx</span><span class="p">(</span><span class="n">bnew</span><span class="p">)</span>
@@ -358,7 +358,7 @@
     <span class="k">return</span> <span class="n">res</span>
 
 
-<span class="k">def</span> <span class="nf">replace_bidtanx_in_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">bidtanx_old</span><span class="p">,</span> <span class="n">bidtanx_new</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">replace_bidtanx_in_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">bidtanx_old</span><span class="p">,</span> <span class="n">bidtanx_new</span><span class="p">):</span>
     <span class="n">bid_old</span> <span class="o">=</span> <span class="n">get_bid_frombidtanx</span><span class="p">(</span><span class="n">bidtanx_old</span><span class="p">)</span>
     <span class="n">bid_new</span> <span class="o">=</span> <span class="n">get_bid_frombidtanx</span><span class="p">(</span><span class="n">bidtanx_new</span><span class="p">)</span>
     <span class="n">polyid</span> <span class="o">=</span> <span class="n">sqlout2list</span><span class="p">(</span><span class="n">get_frame_polyid</span><span class="p">(</span><span class="n">frame</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
@@ -367,7 +367,7 @@
     <span class="k">return</span> <span class="n">res</span>
 
 
-<span class="k">def</span> <span class="nf">do_pd_query</span><span class="p">(</span><span class="n">query</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">do_pd_query</span><span class="p">(</span><span class="n">query</span><span class="p">):</span>
     <span class="k">global</span> <span class="n">conn</span>
     <span class="c1">#if use_tunnel:</span>
     <span class="k">try</span><span class="p">:</span>
@@ -385,7 +385,7 @@
     <span class="k">return</span> <span class="n">df</span>
 
 
-<span class="k">def</span> <span class="nf">do_query</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">commit</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">do_query</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">commit</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="k">global</span> <span class="n">conn</span>
     <span class="c1"># execute MySQL query and return result</span>
     <span class="k">try</span><span class="p">:</span>
@@ -422,7 +422,7 @@
     <span class="k">return</span> <span class="n">res_list</span>
 
 
-<span class="k">def</span> <span class="nf">close_db_and_tunnel</span><span class="p">(</span><span class="n">kill</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">close_db_and_tunnel</span><span class="p">(</span><span class="n">kill</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">use_tunnel</span><span class="p">:</span>
         <span class="c1">#print(&#39;debug - closing connection&#39;)</span>
         <span class="k">try</span><span class="p">:</span>
@@ -451,7 +451,7 @@
         <span class="k">return</span> <span class="kc">True</span>
 
 
-<span class="k">def</span> <span class="nf">connection_established</span><span class="p">():</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">connection_established</span><span class="p">():</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;SELECT VERSION();&quot;</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">res</span> <span class="o">=</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
@@ -463,19 +463,19 @@
     <span class="k">return</span> <span class="kc">True</span>
 
 
-<span class="k">def</span> <span class="nf">check_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
     <span class="c1"># checks if frame exists in database</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select distinct polyid_name from polygs &quot;</span> \
         <span class="s2">&quot;where polyid_name=&#39;</span><span class="si">{0}</span><span class="s2">&#39;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">geom_from_polygs2geom</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">geom_from_polygs2geom</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
     <span class="n">polyid</span> <span class="o">=</span> <span class="n">get_frame_polyid</span><span class="p">(</span><span class="n">frame</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select ST_AsText(geom) from polygs2gis where polyid=</span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">polyid</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>  <span class="c1">#.decode(&#39;UTF-8&#39;)  --- this is needed in case of bit older version of MySQL</span>
 
-<span class="k">def</span> <span class="nf">get_polygon_from_bidtanx</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_polygon_from_bidtanx</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">):</span>
     <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;select corner1_lat, corner1_lon, corner2_lat, corner2_lon, corner3_lat, corner3_lon,&quot;</span> \
     <span class="s2">&quot; corner4_lat, corner4_lon from bursts where bid_tanx = &#39;</span><span class="si">{0}</span><span class="s2">&#39;;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">)</span>
     <span class="n">coords</span> <span class="o">=</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
@@ -499,7 +499,7 @@
     <span class="k">return</span> <span class="n">polygon_geom</span>
 
 
-<span class="k">def</span> <span class="nf">get_polygon_from_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_polygon_from_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select corner1_lon, corner2_lon, corner3_lon, corner4_lon, &quot;</span> \
         <span class="s2">&quot;corner5_lon, corner6_lon, corner7_lon, corner8_lon, &quot;</span> \
         <span class="s2">&quot;corner9_lon, corner10_lon, corner11_lon, corner12_lon &quot;</span> \
@@ -524,7 +524,7 @@
     <span class="k">return</span> <span class="n">polygon</span>
 
 
-<span class="k">def</span> <span class="nf">get_bursts_in_file</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_bursts_in_file</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
     <span class="c1"># S1 file name can end on .zip, .SAFE or be just identifier..</span>
     <span class="n">filename</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select distinct bursts.bid_tanx from bursts &quot;</span> \
@@ -534,7 +534,7 @@
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">get_bursts_in_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">get_full</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_bursts_in_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">get_full</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
     <span class="c1"># takes frame, returns list with burstid, centre_lon and </span>
     <span class="c1"># centre_lat of all bursts in frame</span>
     <span class="n">frametest</span> <span class="o">=</span> <span class="n">check_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
@@ -556,7 +556,7 @@
         <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">get_bidtanxs_in_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_bidtanxs_in_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
     <span class="c1"># takes frame, returns list with burstid, centre_lon and </span>
     <span class="c1"># centre_lat of all bursts in frame</span>
     <span class="n">frametest</span> <span class="o">=</span> <span class="n">check_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
@@ -571,7 +571,7 @@
         <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">get_s1bursts_from_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_s1bursts_from_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
     <span class="n">opass</span><span class="o">=</span><span class="n">frame</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
     <span class="n">bidtanxs</span> <span class="o">=</span> <span class="n">sqlout2list</span><span class="p">(</span><span class="n">get_bidtanxs_in_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">))</span>
     <span class="n">s1bids</span> <span class="o">=</span> <span class="p">[]</span>
@@ -581,10 +581,10 @@
     <span class="n">s1bids</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">s1bids</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">s1bids</span>
 
-<span class="kn">import</span> <span class="nn">warnings</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s1">&#39;ignore&#39;</span><span class="p">)</span>
 
-<span class="k">def</span> <span class="nf">update_bids2S1</span><span class="p">():</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">update_bids2S1</span><span class="p">():</span>
     <span class="c1"># one off function to link all bursts to the S1 bursts</span>
     <span class="k">for</span> <span class="n">orb</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;A&#39;</span><span class="p">,</span><span class="s1">&#39;D&#39;</span><span class="p">]:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;orb dir: &#39;</span><span class="o">+</span><span class="n">orb</span><span class="p">)</span>
@@ -609,7 +609,7 @@
 
 <div class="viewcode-block" id="update_bids2S1_missing">
 <a class="viewcode-back" href="../../../../licsar_proc/apidoc.html#licsar_proc.python.LiCSAR_db.LiCSquery.update_bids2S1_missing">[docs]</a>
-<span class="k">def</span> <span class="nf">update_bids2S1_missing</span><span class="p">(</span><span class="n">onlyprint</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">update_bids2S1_missing</span><span class="p">(</span><span class="n">onlyprint</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Will try linking LiCSAR bursts to S1 burst definitions which are not linked yet</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;select b.bid_tanx from bursts b where b.bid not in ( select bid from bursts2S1 );&quot;</span>
@@ -643,7 +643,7 @@
 
 <div class="viewcode-block" id="get_s1burst_from_bidtanx">
 <a class="viewcode-back" href="../../../../licsar_proc/apidoc.html#licsar_proc.python.LiCSAR_db.LiCSquery.get_s1burst_from_bidtanx">[docs]</a>
-<span class="k">def</span> <span class="nf">get_s1burst_from_bidtanx</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">,</span> <span class="n">opass</span> <span class="o">=</span> <span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="n">only_geom</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_s1burst_from_bidtanx</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">,</span> <span class="n">opass</span> <span class="o">=</span> <span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="n">only_geom</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Function to match official S1 burst with the LiCSAR burst ID.</span>
 <span class="sd">    It includes few checks: rel.orb. can be +-1, while keeping orbit direction,</span>
 <span class="sd">    timing tolerance 1.5 s to find most probable matching burst,</span>
@@ -689,7 +689,7 @@
 
 
 
-<span class="k">def</span> <span class="nf">get_s1b_geom_from_bidtanx</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">,</span> <span class="n">opass</span> <span class="o">=</span> <span class="s1">&#39;A&#39;</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_s1b_geom_from_bidtanx</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">,</span> <span class="n">opass</span> <span class="o">=</span> <span class="s1">&#39;A&#39;</span><span class="p">):</span>
     <span class="c1"># e.g. &#39;2_IW1_6220&#39;</span>
     <span class="k">return</span> <span class="n">get_s1burst_from_bidtanx</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">,</span> <span class="n">opass</span> <span class="o">=</span> <span class="n">opass</span><span class="p">,</span> <span class="n">only_geom</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
 <span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
@@ -708,7 +708,7 @@
 
 
 <span class="sd">&#39;&#39;&#39;</span>
-<span class="k">def</span> <span class="nf">get_bidtanxs_in_track</span><span class="p">(</span><span class="n">track</span> <span class="o">=</span> <span class="s1">&#39;001A&#39;</span><span class="p">,</span> <span class="n">onlyFrames</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_bidtanxs_in_track</span><span class="p">(</span><span class="n">track</span> <span class="o">=</span> <span class="s1">&#39;001A&#39;</span><span class="p">,</span> <span class="n">onlyFrames</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
     <span class="c1"># takes trackid (e.g. &#39;001A&#39;), returns list with burstid, centre_lon and </span>
     <span class="k">if</span> <span class="n">onlyFrames</span><span class="p">:</span>
         <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select distinct bursts.bid_tanx from bursts &quot;</span> \
@@ -722,7 +722,7 @@
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">get_frame_files_period</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span><span class="n">t1</span><span class="p">,</span><span class="n">t2</span><span class="p">,</span> <span class="n">only_file_title</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_frame_files_period</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span><span class="n">t1</span><span class="p">,</span><span class="n">t2</span><span class="p">,</span> <span class="n">only_file_title</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
     <span class="c1"># takes frame and two datetime.date objects and returns list returns</span>
     <span class="c1"># polygon name, aquisition date, file name and file path for all files </span>
     <span class="c1"># in frame in the given time period</span>
@@ -758,7 +758,7 @@
 
 <div class="viewcode-block" id="get_frame_files_date">
 <a class="viewcode-back" href="../../../../licsar_proc/apidoc.html#licsar_proc.python.LiCSAR_db.LiCSquery.get_frame_files_date">[docs]</a>
-<span class="k">def</span> <span class="nf">get_frame_files_date</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">date</span><span class="p">,</span> <span class="n">only_file_title</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_frame_files_date</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">date</span><span class="p">,</span> <span class="n">only_file_title</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot; takes frame and one datetime.date object and returns</span>
 <span class="sd">     polygon name, file name and file path for all files</span>
 <span class="sd">     in frame on the given date</span>
@@ -837,25 +837,25 @@
 
 
 
-<span class="k">def</span> <span class="nf">get_frame_polyid</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_frame_polyid</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select distinct polyid from polygs where polyid_name=&#39;</span><span class="si">{0}</span><span class="s2">&#39;;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
-<span class="k">def</span> <span class="nf">get_framename_from_fid</span><span class="p">(</span><span class="n">fid</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_framename_from_fid</span><span class="p">(</span><span class="n">fid</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select distinct polyid_name from polygs where polyid=</span><span class="si">{0}</span><span class="s2">;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">fid</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
-<span class="k">def</span> <span class="nf">get_bid_frombidtanx</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_bid_frombidtanx</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select distinct bid from bursts where bid_tanx=&#39;</span><span class="si">{0}</span><span class="s2">&#39;;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 
 
-<span class="k">def</span> <span class="nf">get_ipf</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_ipf</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
     <span class="c1"># filename should be e.g. S1A_IW_SLC__1SSV_20141222T210739_20141222T210809_003837_00496E_C84D</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select distinct proc_vers from files where name=&#39;</span><span class="si">{0}</span><span class="s2">&#39;;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 
-<span class="k">def</span> <span class="nf">get_burst_no</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span><span class="n">date</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_burst_no</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span><span class="n">date</span><span class="p">):</span>
     <span class="c1"># takes frame and datetime.date object and returns burst numbers</span>
     <span class="c1"># return burst_id, file and number of burst in file</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select distinct bursts.bid_tanx, &quot;</span> \
@@ -871,7 +871,7 @@
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">get_frame_bursts_on_date</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span><span class="n">date</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_frame_bursts_on_date</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span><span class="n">date</span><span class="p">):</span>
     <span class="c1"># takes frame and datetime.date object and bursts id and center coords</span>
     <span class="c1"># for all all bursts within the frame that were acquired on that date</span>
     <span class="n">frametest</span> <span class="o">=</span> <span class="n">check_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
@@ -891,7 +891,7 @@
         <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">get_bursts_in_polygon_old</span><span class="p">(</span><span class="n">lon1</span><span class="p">,</span><span class="n">lon2</span><span class="p">,</span><span class="n">lat1</span><span class="p">,</span><span class="n">lat2</span><span class="p">,</span><span class="n">relorb</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">swath</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_bursts_in_polygon_old</span><span class="p">(</span><span class="n">lon1</span><span class="p">,</span><span class="n">lon2</span><span class="p">,</span><span class="n">lat1</span><span class="p">,</span><span class="n">lat2</span><span class="p">,</span><span class="n">relorb</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">swath</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
     <span class="c1">#swath can be provided, e.g. as &#39;S6&#39;</span>
     <span class="c1">#relorb can be provided, e.g. as 75</span>
     <span class="c1">#however this is very simplified function - if center is outside of the lat lon area, it would not find anything....</span>
@@ -909,12 +909,12 @@
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">get_bursts_in_xy</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span><span class="n">lat</span><span class="p">,</span><span class="n">relorb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">swath</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">0.05</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_bursts_in_xy</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span><span class="n">lat</span><span class="p">,</span><span class="n">relorb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">swath</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">0.05</span><span class="p">):</span>
     <span class="n">out</span> <span class="o">=</span> <span class="n">get_bursts_in_polygon</span><span class="p">(</span><span class="n">lon</span><span class="o">-</span><span class="n">tol</span><span class="p">,</span><span class="n">lon</span><span class="o">+</span><span class="n">tol</span><span class="p">,</span><span class="n">lat</span><span class="o">-</span><span class="n">tol</span><span class="p">,</span><span class="n">lat</span><span class="o">+</span><span class="n">tol</span><span class="p">,</span><span class="n">relorb</span><span class="p">,</span> <span class="n">swath</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">out</span>
 
 
-<span class="k">def</span> <span class="nf">get_bursts_in_polygon</span><span class="p">(</span><span class="n">minlon</span><span class="p">,</span><span class="n">maxlon</span><span class="p">,</span><span class="n">minlat</span><span class="p">,</span><span class="n">maxlat</span><span class="p">,</span><span class="n">relorb</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">swath</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_bursts_in_polygon</span><span class="p">(</span><span class="n">minlon</span><span class="p">,</span><span class="n">maxlon</span><span class="p">,</span><span class="n">minlat</span><span class="p">,</span><span class="n">maxlat</span><span class="p">,</span><span class="n">relorb</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">swath</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">swath</span><span class="p">:</span>
         <span class="k">if</span> <span class="s1">&#39;IW&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">swath</span><span class="p">:</span>
             <span class="n">swath</span> <span class="o">=</span> <span class="s1">&#39;IW&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">swath</span><span class="p">)</span>
@@ -934,7 +934,7 @@
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">get_frames_in_lonlat</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span><span class="n">lat</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_frames_in_lonlat</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span><span class="n">lat</span><span class="p">):</span>
     <span class="n">radius</span> <span class="o">=</span> <span class="mf">0.01</span>
     <span class="n">minlon</span> <span class="o">=</span> <span class="n">lon</span><span class="o">-</span><span class="n">radius</span>
     <span class="n">minlat</span> <span class="o">=</span> <span class="n">lat</span><span class="o">-</span><span class="n">radius</span>
@@ -944,7 +944,7 @@
     <span class="k">return</span> <span class="n">frames</span>
 
 
-<span class="k">def</span> <span class="nf">get_frames_in_polygon</span><span class="p">(</span><span class="n">minlon</span><span class="p">,</span><span class="n">maxlon</span><span class="p">,</span><span class="n">minlat</span><span class="p">,</span><span class="n">maxlat</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_frames_in_polygon</span><span class="p">(</span><span class="n">minlon</span><span class="p">,</span><span class="n">maxlon</span><span class="p">,</span><span class="n">minlat</span><span class="p">,</span><span class="n">maxlat</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select distinct p.polyid_name from polygs p inner join polygs2bursts pb on p.polyid=pb.polyid &quot;</span> \
             <span class="s2">&quot;inner join bursts b on pb.bid=b.bid where greatest( &quot;</span> \
             <span class="s2">&quot;b.corner1_lon, b.corner2_lon, b.corner3_lon, b.corner4_lon) &gt;= </span><span class="si">{0}</span><span class="s2"> and least(&quot;</span> \
@@ -955,12 +955,12 @@
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">get_frames_with_burst</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_frames_with_burst</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select distinct p.polyid_name from polygs p inner join polygs2bursts pb on p.polyid=pb.polyid inner join bursts b on pb.bid=b.bid where b.bid_tanx = &#39;</span><span class="si">{}</span><span class="s2">&#39;;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">get_frames_in_orbit</span><span class="p">(</span><span class="n">relorb</span><span class="p">,</span> <span class="n">orbdir</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_frames_in_orbit</span><span class="p">(</span><span class="n">relorb</span><span class="p">,</span> <span class="n">orbdir</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
     <span class="n">relorb</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">relorb</span><span class="p">)</span>
     <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">relorb</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
         <span class="n">relorb</span> <span class="o">=</span> <span class="s1">&#39;0&#39;</span><span class="o">+</span><span class="n">relorb</span>
@@ -971,7 +971,7 @@
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">get_files_from_burst</span><span class="p">(</span><span class="n">burstid</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_files_from_burst</span><span class="p">(</span><span class="n">burstid</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select distinct bursts.bid_tanx, files.abs_path from bursts &quot;</span> \
         <span class="s2">&quot;inner join files2bursts on files2bursts.bid=bursts.bid &quot;</span>\
         <span class="s2">&quot;inner join files on files2bursts.fid=files.fid &quot;</span>\
@@ -979,7 +979,7 @@
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">get_filenames_from_burst</span><span class="p">(</span><span class="n">burstid</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_filenames_from_burst</span><span class="p">(</span><span class="n">burstid</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select distinct files.name from bursts &quot;</span> \
         <span class="s2">&quot;inner join files2bursts on files2bursts.bid=bursts.bid &quot;</span>\
         <span class="s2">&quot;inner join files on files2bursts.fid=files.fid &quot;</span>\
@@ -989,7 +989,7 @@
 
 <div class="viewcode-block" id="get_orbdir_from_bidtanx">
 <a class="viewcode-back" href="../../../../licsar_proc/apidoc.html#licsar_proc.python.LiCSAR_db.LiCSquery.get_orbdir_from_bidtanx">[docs]</a>
-<span class="k">def</span> <span class="nf">get_orbdir_from_bidtanx</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_orbdir_from_bidtanx</span><span class="p">(</span><span class="n">bidtanx</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Get string &#39;A&#39; or &#39;D&#39; for ascending/descending</span>
 <span class="sd">    </span>
 <span class="sd">    Args:</span>
@@ -1001,7 +1001,7 @@
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span></div>
 
 
-<span class="k">def</span> <span class="nf">get_polygon</span><span class="p">(</span><span class="n">polyid_nm</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_polygon</span><span class="p">(</span><span class="n">polyid_nm</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;SELECT corner1_lon, corner1_lat, corner2_lon, corner2_lat, &quot;</span> \
         <span class="s2">&quot;corner3_lon, corner3_lat, corner4_lon, corner4_lat, &quot;</span> \
         <span class="s2">&quot;corner5_lon, corner5_lat, corner6_lon, corner6_lat, &quot;</span> \
@@ -1011,7 +1011,7 @@
         <span class="s2">&quot;FROM polygs where polyid_name = &#39;</span><span class="si">%s</span><span class="s2">&#39;;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">polyid_nm</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
 
-<span class="k">def</span> <span class="nf">get_time_of_file</span><span class="p">(</span><span class="n">fileID</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_time_of_file</span><span class="p">(</span><span class="n">fileID</span><span class="p">):</span>
     <span class="c1">#takes file ID like e.g. S1B_IW_SLC__1SDV_20190808T040601_20190808T040628_017489_020E3F_C558</span>
     <span class="c1">#and gets the full time of its acquisition, not only date..</span>
     <span class="c1">#you may get the file ID e.g. using</span>
@@ -1026,7 +1026,7 @@
         <span class="n">out</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">return</span> <span class="n">out</span>
 
-<span class="k">def</span> <span class="nf">get_wkt_boundaries</span><span class="p">(</span><span class="n">frameName</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_wkt_boundaries</span><span class="p">(</span><span class="n">frameName</span><span class="p">):</span>
     <span class="n">polygon</span> <span class="o">=</span> <span class="n">get_polygon</span><span class="p">(</span><span class="n">frameName</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">frame_poly_cor</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">framepoly</span> <span class="ow">in</span> <span class="n">polygon</span><span class="p">:</span>
@@ -1051,7 +1051,7 @@
     <span class="k">return</span> <span class="n">wkt</span>
 
 
-<span class="k">def</span> <span class="nf">is_in_polygs2geom</span><span class="p">(</span><span class="n">frameid</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_in_polygs2geom</span><span class="p">(</span><span class="n">frameid</span><span class="p">):</span>
     <span class="n">polyid</span> <span class="o">=</span> <span class="n">get_frame_polyid</span><span class="p">(</span><span class="n">frameid</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">polyid</span><span class="p">:</span>
         <span class="n">polyid</span> <span class="o">=</span> <span class="n">polyid</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
@@ -1064,14 +1064,14 @@
     <span class="k">return</span> <span class="n">is_in_geom</span>
 
 
-<span class="k">def</span> <span class="nf">is_in_bursts2geom</span><span class="p">(</span><span class="n">s1bid</span><span class="p">,</span> <span class="n">iw</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_in_bursts2geom</span><span class="p">(</span><span class="n">s1bid</span><span class="p">,</span> <span class="n">iw</span><span class="p">):</span>
     <span class="n">is_in_geom_sql</span> <span class="o">=</span> <span class="s2">&quot;select count(*) from s1bursts where s1bid = </span><span class="si">{0}</span><span class="s2"> and iw = </span><span class="si">{1}</span><span class="s2">;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">s1bid</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">iw</span><span class="p">))</span>
     <span class="n">res</span> <span class="o">=</span> <span class="n">do_query</span><span class="p">(</span><span class="n">is_in_geom_sql</span><span class="p">)</span>
     <span class="n">is_in_geom</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">is_in_geom</span>
 
 
-<span class="k">def</span> <span class="nf">is_in_table</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">column</span><span class="p">,</span> <span class="n">table</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_in_table</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">column</span><span class="p">,</span> <span class="n">table</span><span class="p">):</span>
     <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">==</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">is_in_sql</span> <span class="o">=</span> <span class="s2">&quot;select count(*) from </span><span class="si">{0}</span><span class="s2"> where </span><span class="si">{1}</span><span class="s2"> = &#39;</span><span class="si">{2}</span><span class="s2">&#39;;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">table</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">column</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
     <span class="k">else</span><span class="p">:</span>
@@ -1081,7 +1081,7 @@
     <span class="k">return</span> <span class="n">is_in</span>
 
 
-<span class="k">def</span> <span class="nf">set_job_started</span><span class="p">(</span><span class="n">job_id</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_job_started</span><span class="p">(</span><span class="n">job_id</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;UPDATE jobs &quot;</span>\
         <span class="s2">&quot;SET licsar_version = &#39;</span><span class="si">%s</span><span class="s2">&#39; , &quot;</span> \
         <span class="s2">&quot;  time_started = IF( &quot;</span>\
@@ -1098,7 +1098,7 @@
     <span class="k">return</span>
 
 
-<span class="k">def</span> <span class="nf">set_job_request_started_master</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">acq_date</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_job_request_started_master</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">acq_date</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;UPDATE job_requests &quot;</span>\
         <span class="s2">&quot;SET jr_status = 19 &quot;</span>\
         <span class="s2">&quot;WHERE job_id = </span><span class="si">%d</span><span class="s2"> &quot;</span> \
@@ -1110,7 +1110,7 @@
     <span class="k">return</span>
 
 
-<span class="k">def</span> <span class="nf">set_job_request_started_standard</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">acq_date</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_job_request_started_standard</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">acq_date</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;UPDATE job_requests &quot;</span>\
         <span class="s2">&quot;SET jr_status = 59 &quot;</span>\
         <span class="s2">&quot;WHERE job_id = </span><span class="si">%d</span><span class="s2"> &quot;</span> \
@@ -1122,7 +1122,7 @@
     <span class="k">return</span>
 
 
-<span class="k">def</span> <span class="nf">set_job_finished</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">ec</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_job_finished</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">ec</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;UPDATE jobs &quot;</span>\
         <span class="s2">&quot;SET time_finished = NOW(), &quot;</span>\
         <span class="s2">&quot; job_status = CASE &quot;</span> \
@@ -1144,7 +1144,7 @@
 
     <span class="k">return</span>
 
-<span class="k">def</span> <span class="nf">set_error_for_unclean_job_finishes</span><span class="p">(</span><span class="n">job_id</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_error_for_unclean_job_finishes</span><span class="p">(</span><span class="n">job_id</span><span class="p">):</span>
     <span class="c1"># If a job fails for an unknown reason and doesn&#39;t put an error code in the job_requests table, tidy it up with an</span>
     <span class="c1"># appropriate error code to indicate it died and the error was not caught properly.</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;UPDATE job_requests &quot;</span> \
@@ -1158,7 +1158,7 @@
     <span class="k">return</span>
 
 
-<span class="k">def</span> <span class="nf">store_frame_geometry</span><span class="p">(</span><span class="n">frameid</span><span class="p">,</span> <span class="n">wkt</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">store_frame_geometry</span><span class="p">(</span><span class="n">frameid</span><span class="p">,</span> <span class="n">wkt</span><span class="p">):</span>
     <span class="n">polyid</span> <span class="o">=</span> <span class="n">get_frame_polyid</span><span class="p">(</span><span class="n">frameid</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">polyid</span><span class="p">:</span>
         <span class="n">polyid</span> <span class="o">=</span> <span class="n">polyid</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
@@ -1213,9 +1213,9 @@
 
 <span class="sd">    #, j.priority)</span>
 <span class="sd">&#39;&#39;&#39;</span>
-<span class="kn">import</span> <span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 
-<span class="k">def</span> <span class="nf">store_volcano_to_db</span><span class="p">(</span><span class="n">volcid</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">lon</span><span class="p">,</span> <span class="n">alt</span><span class="p">,</span> <span class="n">priority</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">store_volcano_to_db</span><span class="p">(</span><span class="n">volcid</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">lon</span><span class="p">,</span> <span class="n">alt</span><span class="p">,</span> <span class="n">priority</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">is_in_table</span><span class="p">(</span><span class="n">volcid</span><span class="p">,</span> <span class="s1">&#39;volc_id&#39;</span><span class="p">,</span> <span class="s1">&#39;volcanoes&#39;</span><span class="p">):</span>
         <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;volcano &#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">volcid</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39; already exists in db&#39;</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">False</span>
@@ -1232,7 +1232,7 @@
     <span class="k">return</span> <span class="n">res</span>
 
 
-<span class="k">def</span> <span class="nf">store_burst_geom</span><span class="p">(</span><span class="n">s1bid</span><span class="p">,</span> <span class="n">iw</span><span class="p">,</span> <span class="n">relorb</span><span class="p">,</span> <span class="n">tanx</span><span class="p">,</span> <span class="n">opass</span><span class="p">,</span> <span class="n">wkt</span><span class="p">,</span> <span class="n">checkisin</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">store_burst_geom</span><span class="p">(</span><span class="n">s1bid</span><span class="p">,</span> <span class="n">iw</span><span class="p">,</span> <span class="n">relorb</span><span class="p">,</span> <span class="n">tanx</span><span class="p">,</span> <span class="n">opass</span><span class="p">,</span> <span class="n">wkt</span><span class="p">,</span> <span class="n">checkisin</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">checkisin</span><span class="p">:</span>
         <span class="n">is_in_geom</span> <span class="o">=</span> <span class="n">is_in_bursts2geom</span><span class="p">(</span><span class="n">s1bid</span><span class="p">,</span> <span class="n">iw</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">is_in_geom</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
@@ -1245,7 +1245,7 @@
 
 
 
-<span class="k">def</span> <span class="nf">sqlout2list</span><span class="p">(</span><span class="n">insql</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">sqlout2list</span><span class="p">(</span><span class="n">insql</span><span class="p">):</span>
     <span class="c1">#in case we get only string, we assume it was an error</span>
     <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">insql</span><span class="p">)</span><span class="o">==</span><span class="s1">&#39;str&#39;</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">None</span>
@@ -1268,7 +1268,7 @@
 <span class="c1">#     return</span>
 
 
-<span class="k">def</span> <span class="nf">set_job_request_finished_clean</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">acq_date</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_job_request_finished_clean</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">acq_date</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;UPDATE job_requests &quot;</span>\
         <span class="s2">&quot;SET jr_status = 0 &quot;</span>\
         <span class="s2">&quot;WHERE job_id = </span><span class="si">%d</span><span class="s2"> &quot;</span> \
@@ -1294,7 +1294,7 @@
 <span class="c1">#     return</span>
     
 
-<span class="k">def</span> <span class="nf">set_job_request_finished_master_fail</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">acq_date</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="mi">101</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_job_request_finished_master_fail</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">acq_date</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="mi">101</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;UPDATE job_requests &quot;</span>\
         <span class="s2">&quot;SET jr_status = </span><span class="si">%d</span><span class="s2"> &quot;</span>\
         <span class="s2">&quot;WHERE job_id = </span><span class="si">%d</span><span class="s2"> &quot;</span> \
@@ -1306,7 +1306,7 @@
     <span class="k">return</span>
 
 
-<span class="k">def</span> <span class="nf">set_job_request_finished_standard_fail</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">acq_date</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="mi">501</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_job_request_finished_standard_fail</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">acq_date</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="mi">501</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;UPDATE job_requests &quot;</span>\
         <span class="s2">&quot;SET jr_status = </span><span class="si">%d</span><span class="s2"> &quot;</span>\
         <span class="s2">&quot;WHERE job_id = </span><span class="si">%d</span><span class="s2"> &quot;</span> \
@@ -1318,7 +1318,7 @@
     <span class="k">return</span>
 
 
-<span class="k">def</span> <span class="nf">set_files2jobs</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">file_list</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_files2jobs</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">file_list</span><span class="p">):</span>
     <span class="c1"># check data types and convert it to a list of strings as required, log errors of unexepcted data types</span>
     <span class="c1"># these errors should only be reported if our code is supplying variable data types.</span>
     <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">file_list</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">tuple</span><span class="p">:</span>
@@ -1350,7 +1350,7 @@
     <span class="k">return</span>
 
 
-<span class="k">def</span> <span class="nf">set_new_rslc_product</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">acq_date</span><span class="p">,</span> <span class="n">master_rslc_id</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">filepath</span><span class="p">,</span> <span class="n">rslc_status</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_new_rslc_product</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">acq_date</span><span class="p">,</span> <span class="n">master_rslc_id</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">filepath</span><span class="p">,</span> <span class="n">rslc_status</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">master_rslc_id</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
         <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;INSERT INTO rslc &quot;</span>\
             <span class="s2">&quot;(polyid, filename, filepath, job_id, acq_date, master_rslc_id, rslc_status) &quot;</span>\
@@ -1373,7 +1373,7 @@
     <span class="k">return</span>
 
 
-<span class="k">def</span> <span class="nf">set_new_ifg_product</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">rslc_path_1</span><span class="p">,</span> <span class="n">rslc_path_2</span><span class="p">,</span> <span class="n">filepath</span><span class="p">,</span> <span class="n">ifg_status</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_new_ifg_product</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">rslc_path_1</span><span class="p">,</span> <span class="n">rslc_path_2</span><span class="p">,</span> <span class="n">filepath</span><span class="p">,</span> <span class="n">ifg_status</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
     <span class="n">filename</span> <span class="o">=</span> <span class="n">filepath</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;INSERT INTO ifg &quot;</span>\
             <span class="s2">&quot;    (polyid, rslc_id_1, acq_date_1, rslc_id_2, acq_date_2, date_gap, filename, filepath, job_id, ifg_status) &quot;</span>\
@@ -1404,21 +1404,21 @@
 
     <span class="k">return</span>
 
-<span class="k">def</span> <span class="nf">update_ifg_product_unwrapped</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">update_ifg_product_unwrapped</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;UPDATE ifg SET unwrapped=</span><span class="si">%d</span><span class="s2"> WHERE job_id=</span><span class="si">%d</span><span class="s2"> AND filename=&#39;</span><span class="si">%s</span><span class="s2">&#39;;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">status</span><span class="p">,</span> <span class="n">job_id</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
     <span class="c1"># perform query, get result (should be blank), and then commit the transaction</span>
     <span class="n">res</span> <span class="o">=</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
     <span class="k">return</span>
 
 
-<span class="k">def</span> <span class="nf">update</span><span class="p">(</span><span class="n">table</span><span class="o">=</span><span class="s1">&#39;eq2frame&#39;</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="s1">&#39;coifg_status&#39;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="n">condition</span><span class="o">=</span><span class="s1">&#39;fid=1&#39;</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">table</span><span class="o">=</span><span class="s1">&#39;eq2frame&#39;</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="s1">&#39;coifg_status&#39;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="n">condition</span><span class="o">=</span><span class="s1">&#39;fid=1&#39;</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;UPDATE </span><span class="si">{0}</span><span class="s2"> SET </span><span class="si">{1}</span><span class="s2">=</span><span class="si">{2}</span><span class="s2"> WHERE </span><span class="si">{3}</span><span class="s2">;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">condition</span><span class="p">)</span>
     <span class="c1"># perform query, get result (should be blank), and then commit the transaction</span>
     <span class="n">res</span> <span class="o">=</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
     <span class="k">return</span>
 
 
-<span class="k">def</span> <span class="nf">set_new_coherence_product</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">rslc_path_1</span><span class="p">,</span> <span class="n">rslc_path_2</span><span class="p">,</span> <span class="n">filepath</span><span class="p">,</span> <span class="n">coh_status</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_new_coherence_product</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">rslc_path_1</span><span class="p">,</span> <span class="n">rslc_path_2</span><span class="p">,</span> <span class="n">filepath</span><span class="p">,</span> <span class="n">coh_status</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
     <span class="n">filename</span> <span class="o">=</span> <span class="n">filepath</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;INSERT INTO coherence &quot;</span> \
             <span class="s2">&quot;    (polyid, rslc_id_1, acq_date_1, rslc_id_2, acq_date_2, date_gap, filename, filepath, job_id, coh_status) &quot;</span> \
@@ -1450,7 +1450,7 @@
     <span class="k">return</span>
 
 
-<span class="k">def</span> <span class="nf">get_eqid</span><span class="p">(</span><span class="n">eventid</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_eqid</span><span class="p">(</span><span class="n">eventid</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select eqid from eq where USGS_ID=&#39;</span><span class="si">{0}</span><span class="s2">&#39;;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">eventid</span><span class="p">)</span>
     <span class="n">res</span> <span class="o">=</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">res</span><span class="p">:</span>
@@ -1462,7 +1462,7 @@
 
 <div class="viewcode-block" id="get_daz">
 <a class="viewcode-back" href="../../../../licsar_proc/apidoc.html#licsar_proc.python.LiCSAR_db.LiCSquery.get_daz">[docs]</a>
-<span class="k">def</span> <span class="nf">get_daz</span><span class="p">(</span><span class="n">polyid</span><span class="p">,</span> <span class="n">epoch</span><span class="p">,</span> <span class="n">getall</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_daz</span><span class="p">(</span><span class="n">polyid</span><span class="p">,</span> <span class="n">epoch</span><span class="p">,</span> <span class="n">getall</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Gets values from the ESD database table for given frame and epoch.</span>
 <span class="sd">    </span>
 <span class="sd">    Args:</span>
@@ -1487,7 +1487,7 @@
 
 <div class="viewcode-block" id="delete_esds_for_frame">
 <a class="viewcode-back" href="../../../../licsar_proc/apidoc.html#licsar_proc.python.LiCSAR_db.LiCSquery.delete_esds_for_frame">[docs]</a>
-<span class="k">def</span> <span class="nf">delete_esds_for_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">epoch</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">delete_esds_for_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">epoch</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot; In case of removing a frame, ensure the esd values are also purged.</span>
 <span class="sd">    (by default, if epoch already exists in esd database, it would not be overwritten)</span>
 <span class="sd">    </span>
@@ -1511,7 +1511,7 @@
 
 <div class="viewcode-block" id="ingest_esd">
 <a class="viewcode-back" href="../../../../licsar_proc/apidoc.html#licsar_proc.python.LiCSAR_db.LiCSquery.ingest_esd">[docs]</a>
-<span class="k">def</span> <span class="nf">ingest_esd</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">epoch</span><span class="p">,</span> <span class="n">rslc3</span><span class="p">,</span> <span class="n">daz</span><span class="p">,</span> <span class="n">ccazi</span><span class="p">,</span> <span class="n">ccrg</span><span class="p">,</span> <span class="n">orb</span><span class="p">,</span> <span class="n">overwrite</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">ingest_esd</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">epoch</span><span class="p">,</span> <span class="n">rslc3</span><span class="p">,</span> <span class="n">daz</span><span class="p">,</span> <span class="n">ccazi</span><span class="p">,</span> <span class="n">ccrg</span><span class="p">,</span> <span class="n">orb</span><span class="p">,</span> <span class="n">overwrite</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot; Function to import ESD (etc.) values to the database</span>
 <span class="sd">    </span>
 <span class="sd">    Args:</span>
@@ -1543,7 +1543,7 @@
 
 
 
-<span class="k">def</span> <span class="nf">update_esd</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">epoch</span><span class="p">,</span> <span class="n">colupdate</span> <span class="o">=</span> <span class="s1">&#39;daz&#39;</span><span class="p">,</span> <span class="n">valupdate</span> <span class="o">=</span> <span class="mi">0</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">update_esd</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">epoch</span><span class="p">,</span> <span class="n">colupdate</span> <span class="o">=</span> <span class="s1">&#39;daz&#39;</span><span class="p">,</span> <span class="n">valupdate</span> <span class="o">=</span> <span class="mi">0</span><span class="p">):</span>
     <span class="n">polyid</span> <span class="o">=</span> <span class="n">sqlout2list</span><span class="p">(</span><span class="n">get_frame_polyid</span><span class="p">(</span><span class="n">frame</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">valupdate</span><span class="p">)</span> <span class="o">==</span> <span class="nb">type</span><span class="p">(</span><span class="s1">&#39;str&#39;</span><span class="p">):</span>
         <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;update esd set </span><span class="si">{0}</span><span class="s2"> = &#39;</span><span class="si">{1}</span><span class="s2">&#39; where polyid=</span><span class="si">{2}</span><span class="s2"> and epoch = &#39;</span><span class="si">{3}</span><span class="s2">&#39;;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">colupdate</span><span class="p">,</span> <span class="n">valupdate</span><span class="p">,</span> <span class="n">polyid</span><span class="p">,</span> <span class="n">epoch</span><span class="p">)</span>
@@ -1554,7 +1554,7 @@
     <span class="k">return</span>
 
 
-<span class="k">def</span> <span class="nf">get_usgsid</span><span class="p">(</span><span class="n">eqid</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_usgsid</span><span class="p">(</span><span class="n">eqid</span><span class="p">):</span>
     <span class="n">sql_q</span> <span class="o">=</span> <span class="s2">&quot;select USGS_ID from eq where eqid=</span><span class="si">{0}</span><span class="s2">;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">eqid</span><span class="p">)</span>
     <span class="n">res</span> <span class="o">=</span> <span class="n">do_query</span><span class="p">(</span><span class="n">sql_q</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">res</span><span class="p">:</span>
@@ -1564,7 +1564,7 @@
     <span class="k">return</span> <span class="n">res</span>
 
 
-<span class="k">def</span> <span class="nf">remove_non_standard_chars</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_non_standard_chars</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
     <span class="c1"># Normalize to NFKD form to separate accents from characters</span>
     <span class="n">normalized</span> <span class="o">=</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s1">&#39;NFKD&#39;</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
     <span class="c1"># Encode to ASCII bytes, ignoring non-ASCII characters</span>
@@ -1573,7 +1573,7 @@
     <span class="k">return</span> <span class="n">ascii_bytes</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">&#39;ASCII&#39;</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">insert_new_eq</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">active</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">insert_new_eq</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">active</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">active</span><span class="p">:</span>
         <span class="n">stract</span> <span class="o">=</span> <span class="s1">&#39;1&#39;</span>
     <span class="k">else</span><span class="p">:</span>
@@ -1598,7 +1598,7 @@
         <span class="k">return</span> <span class="n">test</span>
 
 
-<span class="k">def</span> <span class="nf">insert_new_eq2frame</span><span class="p">(</span><span class="n">eqid</span><span class="p">,</span> <span class="n">fid</span><span class="p">,</span> <span class="n">post_acq</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">active</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">insert_new_eq2frame</span><span class="p">(</span><span class="n">eqid</span><span class="p">,</span> <span class="n">fid</span><span class="p">,</span> <span class="n">post_acq</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">active</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">active</span><span class="p">:</span>
         <span class="n">stract</span> <span class="o">=</span> <span class="s1">&#39;1&#39;</span>
     <span class="k">else</span><span class="p">:</span>

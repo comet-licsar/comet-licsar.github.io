@@ -7,7 +7,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LiCSAR Processor &mdash; COMET LiCSAR  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
   
@@ -195,7 +195,7 @@ By default, it would mask pixels with coherence lower than 0.35.</p>
 </div>
 <p>In this case, the masking is done only with landmask (GMT feature) and only points of coherence below 0.05 are masked.</p>
 <p>Finally, you may experiment with the updated (much improved) unwrapper, running through python, and starting again from geocoded interferograms. This script is used by licsar2licbas.sh described later.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">lics_unwrap</span> <span class="k">as</span> <span class="nn">unw</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">lics_unwrap</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">unw</span>
 <span class="n">help</span><span class="p">(</span><span class="n">unw</span><span class="o">.</span><span class="n">process_frame</span><span class="p">)</span>
 <span class="n">help</span><span class="p">(</span><span class="n">unw</span><span class="o">.</span><span class="n">process_ifg</span><span class="p">)</span>
 </pre></div>
@@ -221,7 +221,7 @@ The third option is result of active development (and will further improve). So 
 <p>Standard LiCSAR products use general parameters for unwrapping. Here we document the python tool <code class="docutils literal notranslate"><span class="pre">lics_unwrap.py</span></code> that performs <a class="reference external" href="https://ieeexplore.ieee.org/document/9884337">published procedures</a> .
 This approach is implemented in LiCSBAS as LiCSBAS02to05_unwrap.py and details available at <a class="reference internal" href="apidoc.html#apidoc-unwrap"><span class="std std-ref">API documentation</span></a>.</p>
 <p>To show an example, this is how we could use range offsets [px] to support unwrapping:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">lics_unwrap</span> <span class="kn">import</span> <span class="o">*</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">lics_unwrap</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="n">ifgdir</span> <span class="o">=</span> <span class="s1">&#39;/gws/ssde/j25a/nceo_geohazards/vol1/public/LiCSAR_products/21/021D_05266_252525/interferograms/20230129_20230210&#39;</span>
 <span class="n">phatif</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ifgdir</span><span class="p">,</span> <span class="s1">&#39;20230129_20230210.geo.diff_pha.tif&#39;</span><span class="p">)</span>
 <span class="n">cohtif</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ifgdir</span><span class="p">,</span> <span class="s1">&#39;20230129_20230210.geo.cc.tif&#39;</span><span class="p">)</span>
@@ -296,8 +296,8 @@ For LiCSAR, you may investigate functions in script <code class="docutils litera
 <h2>NISAR data processing<a class="headerlink" href="#nisar-data-processing" title="Link to this heading"></a></h2>
 <p>The NISAR data processor is not systematized as in case of Sentinel-1. The <code class="docutils literal notranslate"><span class="pre">nisardata.py</span></code> contains functions to discover, download, process NISAR GSLC data and generate basic LiCSBAS output.
 For example, to generate NISAR InSAR outputs for Manda Hararo volcano, you can do:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">volcdb</span> <span class="k">as</span> <span class="nn">v</span>
-<span class="kn">import</span> <span class="nn">nisardata</span> <span class="k">as</span> <span class="nn">nd</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">volcdb</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">v</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">nisardata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nd</span>
 <span class="n">vid</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">find_volcano_by_name</span><span class="p">(</span><span class="s1">&#39;Hararo&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">volc_id</span><span class="p">)</span>
 <span class="c1"># to get only existing GUNW files:</span>
 <span class="n">nd</span><span class="o">.</span><span class="n">get_nisar_data_for_volcano</span><span class="p">(</span><span class="n">vid</span><span class="p">,</span> <span class="n">dtype</span> <span class="o">=</span> <span class="s1">&#39;GUNW&#39;</span><span class="p">,</span> <span class="n">startdate</span> <span class="o">=</span> <span class="n">nd</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span> <span class="n">enddate</span> <span class="o">=</span> <span class="n">nd</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">31</span><span class="p">),</span>

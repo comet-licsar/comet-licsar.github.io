@@ -6,7 +6,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>licsar_proc.python.decompose &mdash; COMET LiCSAR  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
 
   
@@ -98,21 +98,21 @@
 <span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="c1"># these are functions for decomposition into E,U vectors from 2 or more tracks</span>
 
-<span class="kn">import</span> <span class="nn">subprocess</span> <span class="k">as</span> <span class="nn">subp</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">import</span> <span class="nn">xarray</span> <span class="k">as</span> <span class="nn">xr</span>
-<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">import</span> <span class="nn">glob</span>
-<span class="kn">from</span> <span class="nn">scipy</span> <span class="kn">import</span> <span class="n">interpolate</span>
-<span class="kn">from</span> <span class="nn">lics_unwrap</span> <span class="kn">import</span> <span class="o">*</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">subp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">glob</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">interpolate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lics_unwrap</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 
 <span class="k">try</span><span class="p">:</span>
-    <span class="kn">import</span> <span class="nn">dask.array</span> <span class="k">as</span> <span class="nn">da</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">dask.array</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">da</span>
 <span class="k">except</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;warning, no dask installed - the optional function will not work (no worries though)&#39;</span><span class="p">)</span>
 
-<span class="kn">import</span> <span class="nn">LiCSBAS_inv_lib</span> <span class="k">as</span> <span class="nn">inv_lib</span>
-<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">LiCSBAS_inv_lib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">inv_lib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="c1">#from python.get_dates_scihub import startdate</span>
 
@@ -147,10 +147,10 @@
 
 <div class="viewcode-block" id="calculate_dops_frames">
 <a class="viewcode-back" href="../../../licsar_proc/apidoc.html#licsar_proc.python.decompose.calculate_dops_frames">[docs]</a>
-<span class="k">def</span> <span class="nf">calculate_dops_frames</span><span class="p">(</span><span class="n">framelist</span><span class="p">,</span> <span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_dops_frames</span><span class="p">(</span><span class="n">framelist</span><span class="p">,</span> <span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&#39;&#39;&#39; will calculate dops from a set of frames - now only for given coordinate, can improve if needed</span>
 <span class="sd">    returns: PDOP, HDOP_E, HDOP_N, VDOP &#39;&#39;&#39;</span>
-    <span class="kn">from</span> <span class="nn">daz_lib</span> <span class="kn">import</span> <span class="n">calculate_dops</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">daz_lib</span><span class="w"> </span><span class="kn">import</span> <span class="n">calculate_dops</span>
 <span class="w">    </span><span class="sd">&#39;&#39;&#39; note, for nisar, we can do:</span>
 <span class="sd">    e=&#39;unitx.wgs84.tif&#39;</span>
 <span class="sd">    u=&#39;unitz.wgs84.tif&#39;</span>
@@ -179,7 +179,7 @@
 
 <div class="viewcode-block" id="decompose_framencs">
 <a class="viewcode-back" href="../../../licsar_proc/apidoc.html#licsar_proc.python.decompose.decompose_framencs">[docs]</a>
-<span class="k">def</span> <span class="nf">decompose_framencs</span><span class="p">(</span><span class="n">framencs</span><span class="p">,</span> <span class="n">extract_cum</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">medianfix</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">annual</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">decompose_framencs</span><span class="p">(</span><span class="n">framencs</span><span class="p">,</span> <span class="n">extract_cum</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">medianfix</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">annual</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
                        <span class="n">annual_buffer_months</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">selperiods</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">do_velUN</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                        <span class="n">do_ENU</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">velname</span><span class="o">=</span><span class="s1">&#39;vel&#39;</span><span class="p">,</span> <span class="n">stdname</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot; will decompose frame licsbas results</span>
@@ -324,7 +324,7 @@
 <span class="c1"># cube is either xr.Dataset or xr.Dataarray</span>
 <div class="viewcode-block" id="custom_annual_resample">
 <a class="viewcode-back" href="../../../licsar_proc/apidoc.html#licsar_proc.python.decompose.custom_annual_resample">[docs]</a>
-<span class="k">def</span> <span class="nf">custom_annual_resample</span><span class="p">(</span><span class="n">cube</span><span class="p">,</span> <span class="n">buffermonths</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">buffer_from_midyear</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">custom_annual_resample</span><span class="p">(</span><span class="n">cube</span><span class="p">,</span> <span class="n">buffermonths</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">buffer_from_midyear</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&#39;&#39;&#39; Gets annual data resampled per year +- buffermonths</span>
 <span class="sd">    if buffer_from_midyear, it will set buffermonths from the mid-year (June) rather than from Jan and Dec</span>
 
@@ -378,7 +378,7 @@
 
 <div class="viewcode-block" id="calculate_annual_vels">
 <a class="viewcode-back" href="../../../licsar_proc/apidoc.html#licsar_proc.python.decompose.calculate_annual_vels">[docs]</a>
-<span class="k">def</span> <span class="nf">calculate_annual_vels</span><span class="p">(</span><span class="n">cube</span><span class="p">,</span> <span class="n">commonyears</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">buffermonths</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">selperiods</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_annual_vels</span><span class="p">(</span><span class="n">cube</span><span class="p">,</span> <span class="n">commonyears</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">buffermonths</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">selperiods</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Will calculate annual velocities from LiCSBAS results</span>
 <span class="sd">    </span>
 <span class="sd">    Args:</span>
@@ -438,7 +438,7 @@
 
 <div class="viewcode-block" id="get_frame_inc_heading">
 <a class="viewcode-back" href="../../../licsar_proc/apidoc.html#licsar_proc.python.decompose.get_frame_inc_heading">[docs]</a>
-<span class="k">def</span> <span class="nf">get_frame_inc_heading</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_frame_inc_heading</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Extracts inc and heading from E, U for given frame</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">geoframedir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">&#39;LiCSAR_public&#39;</span><span class="p">],</span> <span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">frame</span><span class="p">[:</span><span class="mi">3</span><span class="p">])),</span> <span class="n">frame</span><span class="p">)</span>
@@ -450,7 +450,7 @@
 
 
 
-<span class="k">def</span> <span class="nf">get_frame_enu</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">template</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_frame_enu</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">template</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
     <span class="n">geoframedir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">&#39;LiCSAR_public&#39;</span><span class="p">],</span> <span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">frame</span><span class="p">[:</span><span class="mi">3</span><span class="p">])),</span> <span class="n">frame</span><span class="p">)</span>
     <span class="c1"># look angle (inc) / heading - probably ok, but needs check:</span>
     <span class="n">e</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">geoframedir</span><span class="p">,</span> <span class="s1">&#39;metadata&#39;</span><span class="p">,</span> <span class="n">frame</span> <span class="o">+</span> <span class="s1">&#39;.geo.E.tif&#39;</span><span class="p">)</span>
@@ -470,7 +470,7 @@
 
 <div class="viewcode-block" id="extract_inc_heading">
 <a class="viewcode-back" href="../../../licsar_proc/apidoc.html#licsar_proc.python.decompose.extract_inc_heading">[docs]</a>
-<span class="k">def</span> <span class="nf">extract_inc_heading</span><span class="p">(</span><span class="n">efile</span><span class="p">,</span> <span class="n">ufile</span><span class="p">,</span> <span class="n">left_looking</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">aziflag</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">eu_are_files</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_inc_heading</span><span class="p">(</span><span class="n">efile</span><span class="p">,</span> <span class="n">ufile</span><span class="p">,</span> <span class="n">left_looking</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">aziflag</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">eu_are_files</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
 <span class="sd">    aziflag must be either &#39;D&#39; or &#39;A&#39; if to be used...</span>
 <span class="sd">    &#39;&#39;&#39;</span>
@@ -516,7 +516,7 @@
 
 <div class="viewcode-block" id="decompose_dask">
 <a class="viewcode-back" href="../../../licsar_proc/apidoc.html#licsar_proc.python.decompose.decompose_dask">[docs]</a>
-<span class="k">def</span> <span class="nf">decompose_dask</span><span class="p">(</span><span class="n">cube</span><span class="p">,</span> <span class="n">blocklen</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">num_workers</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">decompose_dask</span><span class="p">(</span><span class="n">cube</span><span class="p">,</span> <span class="n">blocklen</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">num_workers</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Simple parallel decomposition of dec. datacube (must have asc,desc,asc_inc,desc_inc, asc_heading, desc_heading arrays)</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">winsize</span> <span class="o">=</span> <span class="p">(</span><span class="n">blocklen</span><span class="p">,</span> <span class="n">blocklen</span><span class="p">)</span>
@@ -534,7 +534,7 @@
 
 <div class="viewcode-block" id="decompose_xr">
 <a class="viewcode-back" href="../../../licsar_proc/apidoc.html#licsar_proc.python.decompose.decompose_xr">[docs]</a>
-<span class="k">def</span> <span class="nf">decompose_xr</span><span class="p">(</span><span class="n">asc</span><span class="p">,</span> <span class="n">desc</span><span class="p">,</span> <span class="n">heading_asc</span><span class="p">,</span> <span class="n">heading_desc</span><span class="p">,</span> <span class="n">inc_asc</span><span class="p">,</span> <span class="n">inc_desc</span><span class="p">,</span> <span class="n">do_velUN</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">decompose_xr</span><span class="p">(</span><span class="n">asc</span><span class="p">,</span> <span class="n">desc</span><span class="p">,</span> <span class="n">heading_asc</span><span class="p">,</span> <span class="n">heading_desc</span><span class="p">,</span> <span class="n">inc_asc</span><span class="p">,</span> <span class="n">inc_desc</span><span class="p">,</span> <span class="n">do_velUN</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Perform simple decomposition for two frames in asc and desc.</span>
 <span class="sd">    inputs are xr.dataarrays - this will also check/interpolate them to fit</span>
 <span class="sd">    Note - better use decompose_np_multi to get also sigmas etc.</span>
@@ -558,7 +558,7 @@
 <span class="c1"># 2022-10-18 - this should be pretty good one (next only use weights or something)</span>
 <div class="viewcode-block" id="decompose_np">
 <a class="viewcode-back" href="../../../licsar_proc/apidoc.html#licsar_proc.python.decompose.decompose_np">[docs]</a>
-<span class="k">def</span> <span class="nf">decompose_np</span><span class="p">(</span><span class="n">vel_asc</span><span class="p">,</span> <span class="n">vel_desc</span><span class="p">,</span> <span class="n">aschead</span><span class="p">,</span> <span class="n">deschead</span><span class="p">,</span> <span class="n">ascinc</span><span class="p">,</span> <span class="n">descinc</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">do_velUN</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">decompose_np</span><span class="p">(</span><span class="n">vel_asc</span><span class="p">,</span> <span class="n">vel_desc</span><span class="p">,</span> <span class="n">aschead</span><span class="p">,</span> <span class="n">deschead</span><span class="p">,</span> <span class="n">ascinc</span><span class="p">,</span> <span class="n">descinc</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">do_velUN</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Decomposes values from ascending and descending np (or xr) arrays, using heading and inc. angle</span>
 <span class="sd">    (these might be arrays of same size of just float values)</span>
 <span class="sd">    </span>
@@ -646,7 +646,7 @@
 
 <div class="viewcode-block" id="decompose_geotiffs">
 <a class="viewcode-back" href="../../../licsar_proc/apidoc.html#licsar_proc.python.decompose.decompose_geotiffs">[docs]</a>
-<span class="k">def</span> <span class="nf">decompose_geotiffs</span><span class="p">(</span><span class="n">veltifs</span><span class="p">,</span> <span class="n">Etifs</span><span class="p">,</span> <span class="n">Utifs</span><span class="p">,</span> <span class="n">Ntifs</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">vstdtifs</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">leftlooking</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="c1"># aziflags = None,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">decompose_geotiffs</span><span class="p">(</span><span class="n">veltifs</span><span class="p">,</span> <span class="n">Etifs</span><span class="p">,</span> <span class="n">Utifs</span><span class="p">,</span> <span class="n">Ntifs</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">vstdtifs</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">leftlooking</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="c1"># aziflags = None,</span>
                        <span class="n">do_ENU</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">do_velUN</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot; Decompose set of geotiffs</span>
 
@@ -739,7 +739,7 @@
 
 <div class="viewcode-block" id="decompose_np_multi">
 <a class="viewcode-back" href="../../../licsar_proc/apidoc.html#licsar_proc.python.decompose.decompose_np_multi">[docs]</a>
-<span class="k">def</span> <span class="nf">decompose_np_multi</span><span class="p">(</span><span class="n">input_data</span><span class="p">,</span> <span class="n">beta</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">do_velUN</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">do_ENU</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">input_is_enu_vectors</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">decompose_np_multi</span><span class="p">(</span><span class="n">input_data</span><span class="p">,</span> <span class="n">beta</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">do_velUN</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">do_ENU</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">input_is_enu_vectors</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Decompose 2 or more frames</span>
 <span class="sd">    </span>
 <span class="sd">    Args:</span>
@@ -906,7 +906,7 @@
 
 <div class="viewcode-block" id="decompose_cum_framencs">
 <a class="viewcode-back" href="../../../licsar_proc/apidoc.html#licsar_proc.python.decompose.decompose_cum_framencs">[docs]</a>
-<span class="k">def</span> <span class="nf">decompose_cum_framencs</span><span class="p">(</span><span class="n">framencs</span><span class="p">,</span> <span class="n">time_step_days</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">do_velUN</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">do_ENU</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">decompose_cum_framencs</span><span class="p">(</span><span class="n">framencs</span><span class="p">,</span> <span class="n">time_step_days</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">do_velUN</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">do_ENU</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&#39;&#39;&#39; This will decompose cum values into given time steps.</span>
 <span class="sd">    Args:</span>
 <span class="sd">        framencs (list):      list of input nc files - note, naming must be the frame IDs, e.g. [&#39;022D_03989_131313.nc&#39;, &#39;044A_03932_131313.nc&#39;, ...]</span>
@@ -1058,7 +1058,7 @@
 
 <div class="viewcode-block" id="regrid_netcdf_collection">
 <a class="viewcode-back" href="../../../licsar_proc/apidoc.html#licsar_proc.python.decompose.regrid_netcdf_collection">[docs]</a>
-<span class="k">def</span> <span class="nf">regrid_netcdf_collection</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">regrid_netcdf_collection</span><span class="p">(</span>
     <span class="n">files</span><span class="p">,</span>
     <span class="n">var</span><span class="o">=</span><span class="s2">&quot;cum&quot;</span><span class="p">,</span>
     <span class="n">time_step_days</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span>
