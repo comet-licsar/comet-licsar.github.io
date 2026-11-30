@@ -1,10 +1,33 @@
 COMET InSAR Workshop Materials
 ------------------------------
 
-COMET InSAR Workshop 2025
+COMET InSAR Workshop 2026
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Video recordings will be available on youtube:
+COMET InSAR Workshop 2026 Playlist (not yet)
+
+
+Links for tutorials (can run from binder) are below:
+
+`Coseismic defo <https://github.com/comet-licsar/coseismic_practical>`_
+
+`Interseismic defo <https://github.com/eejf-leeds/interseismic_practical>`_
+
+`Volcano practical <https://github.com/comet-licsar/volcano_practical>`_
+
+`Volcanic Deformation Classification (ML) <https://github.com/robertpop99/Finetuning_AlexNet_EOV>`_
+
+`LiCSBAS <https://github.com/comet-licsar/LiCSBAS>`_
+
+
+Available presentations are `here <https://gws-access.jasmin.ac.uk/public/nceo_geohazards/shared/CIW.2026>`_.
+
+
+COMET InSAR Workshop 2025
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Video recordings are available on youtube:
 `COMET InSAR Workshop 2025 Playlist <https://www.youtube.com/watch?v=w0tbQ9WQusg&list=PL3R4glb2moBGa8ji4ii1Dt1oRwKuJeCi2&index=2>`_
 
 
