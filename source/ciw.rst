@@ -5,7 +5,7 @@ COMET InSAR Workshop 2026
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Video recordings will be available on youtube:
-COMET InSAR Workshop 2026 Playlist (not yet)
+`COMET InSAR Workshop 2026 Playlist <https://youtube.com/playlist?list=PLcABzq8s07q0&si=mLh2ho6RRDcm0n_S>`_
 
 
 Links for tutorials (can run from binder) are below:
